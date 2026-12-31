@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Project &amp; Ticket Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Left Sidebar: Projects -->
+    <aside class="sidebar" aria-label="Projects sidebar">
+      <div class="sidebar-header">
+        <h1 class="brand">TaskFlow</h1>
+        <p class="brand-sub">Project &amp; Ticket Tracker</p>
+      </div>
+
+      <form id="project-form" class="project-form" novalidate>
+        <label for="project-name-input" class="sr-only">New project name</label>
+        <div class="project-input-row">
+          <input
+            type="text"
+            id="project-name-input"
+            class="input"
+            placeholder="New project name..."
+            maxlength="40"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary btn-sm">Add</button>
+        </div>
+        <p id="project-error" class="error-text hidden" role="alert"></p>
+      </form>
+
+      <div class="sidebar-section-label">Projects</div>
+      <ul id="project-list" class="project-list" aria-label="Project list"></ul>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <header class="workspace-header">
+        <div>
+          <h2 id="active-project-title" class="workspace-title">No Project Selected</h2>
+          <p id="completion-summary" class="summary-text">Select or create a project to manage tickets.</p>
+        </div>
+
+        <div class="workspace-actions">
+          <button id="rename-project-btn" class="btn btn-secondary btn-sm" disabled>Rename Project</button>
+          <button id="delete-project-btn" class="btn btn-danger btn-sm" disabled>Delete Project</button>
+          <button id="new-ticket-btn" class="btn btn-primary btn-sm" disabled>+ New Ticket</button>
+        </div>
+      </header>
+
+      <!-- Search & Priority Filter Toolbar -->
+      <section class="toolbar" aria-label="Search and filter tickets">
+        <div class="toolbar-search">
+          <label for="ticket-search-input" class="sr-only">Search tickets</label>
+          <input
+            type="search"
+            id="ticket-search-input"
+            class="input"
+            placeholder="Search tickets by title or description..."
+            disabled
+          />
+        </div>
+
+        <div class="toolbar-filter">
+          <label for="priority-filter-select" class="filter-label">Priority:</label>
+          <select id="priority-filter-select" class="select" disabled>
+            <option value="All">All</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <div id="ticket-count" class="ticket-count">Showing 0 of 0 tickets</div>
+      </section>
+
+      <!-- Ticket List -->
+      <section id="ticket-list" class="ticket-list" aria-label="Tickets"></section>
+    </main>
+  </div>
+
+  <!-- Ticket Create / Edit Modal -->
+  <div id="ticket-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-heading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="ticket-modal-heading">Create ticket</h3>
+        <button type="button" id="ticket-modal-close" class="icon-btn" aria-label="Close ticket modal">✕</button>
+      </div>
+
+      <form id="ticket-form" class="modal-form" novalidate>
+        <div class="form-group">
+          <label for="ticket-title-input" class="form-label">Title *</label>
+          <input type="text" id="ticket-title-input" class="input" placeholder="3–60 characters" />
+          <p id="ticket-title-error" class="error-text hidden"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="ticket-desc-input" class="form-label">Description *</label>
+          <textarea id="ticket-desc-input" class="textarea" rows="3" placeholder="5–300 characters"></textarea>
+          <p id="ticket-desc-error" class="error-text hidden"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="ticket-priority-select" class="form-label">Priority *</label>
+          <select id="ticket-priority-select" class="select">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <p id="ticket-priority-error" class="error-text hidden"></p>
+        </div>
+
+        <p id="ticket-general-error" class="error-text hidden"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="ticket-modal-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="ticket-submit-btn" class="btn btn-primary">Create ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rename Project Modal -->
+  <div id="rename-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rename-modal-heading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="rename-modal-heading">Rename project</h3>
+        <button type="button" id="rename-modal-close" class="icon-btn" aria-label="Close rename modal">✕</button>
+      </div>
+
+      <form id="rename-form" class="modal-form" novalidate>
+        <div class="form-group">
+          <label for="rename-project-input" class="form-label">Project Name *</label>
+          <input type="text" id="rename-project-input" class="input" placeholder="3–30 characters" />
+          <p id="rename-project-error" class="error-text hidden"></p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="rename-modal-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save name</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
