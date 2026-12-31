@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Task Manager</title>
+    <link rel="stylesheet" href="task manager.css">
+    <script src="task manager.js"></script>
+</head>
+
+<body>
+
+    <h1>My Task Manager</h1>
+    <p>Organize your day and get things done!</p>
+
+    <h2>0</h2>
+    <p>Total Tasks</p>
+
+    <h2>0</h2>
+    <p>Pending Tasks</p>
+
+    <h2>0</h2>
+    <p>Completed Tasks</p>
+
+    <h1>Add New Task</h1>
+
+    <form>
+        <input type="text" placeholder="Enter task title...">
+
+        <textarea placeholder="Enter task description..."></textarea>
+
+        <select>
+            <option>Low Priority</option>
+            <option selected>Medium Priority</option>
+            <option>High Priority</option>
+        </select>
+
+        <button type="button">+ Add Task</button>
+    </form>
+
+    <br>
+
+    <button class="filter-btn active" data-filter="all">All Tasks</button>
+    <button class="filter-btn" data-filter="pending">Pending</button>
+    <button class="filter-btn" data-filter="completed">Completed</button>
+
+    <h1>My Tasks</h1>
+
+</body>
+</html>

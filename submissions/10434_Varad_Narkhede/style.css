@@ -1,0 +1,178 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fb;
+    color: #333;
+    padding: 30px;
+}
+
+/* Main heading */
+h1 {
+    text-align: center;
+    color: #263b80;
+    margin-bottom: 15px;
+}
+
+/* Paragraph */
+p {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+/* Statistics */
+h2 {
+    text-align: center;
+    color: #263b80;
+    margin: 15px;
+}
+
+/* Add task section */
+input, textarea, select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    margin: 8px;
+}
+
+input {
+    width: 250px;
+}
+
+textarea {
+    width: 250px;
+    height: 70px;
+}
+
+select {
+    background-color: white;
+}
+
+/* Buttons */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #3449a3;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 5px;
+}
+
+button:hover {
+    background-color: #202f75;
+}
+
+/* Filter buttons */
+.filter-btn {
+    background-color: #ddd;
+    color: #333;
+}
+
+.filter-btn.active {
+    background-color: #3449a3;
+    color: white;
+}
+
+/* Task list */
+#taskList {
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+/* Task card */
+.task-card {
+    background-color: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 10px #ddd;
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.task-info h3 {
+    margin-bottom: 8px;
+}
+
+.task-description {
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+/* Priority */
+.priority {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.Low {
+    background-color: #d9f7df;
+    color: green;
+}
+
+.Medium {
+    background-color: #fff0c2;
+    color: #9a6900;
+}
+
+.High {
+    background-color: #ffdada;
+    color: red;
+}
+
+/* Delete button */
+.delete-btn {
+    background-color: #e74c3c;
+}
+
+.delete-btn:hover {
+    background-color: #b52b20;
+}
+
+/* Empty message */
+.empty-message {
+    text-align: center;
+    padding: 20px;
+}
+
+/* Mobile screen */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    .task-card {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+}
