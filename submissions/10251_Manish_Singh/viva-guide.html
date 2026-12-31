@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Daymark Viva Guide - JavaScript Concepts</title>
+<style>
+@page { size: A4; margin: 17mm 17mm 18mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #243129; font: 10.5pt/1.48 Arial, sans-serif; }
+h1,h2,h3 { color: #315541; }
+h1 { margin: 0 0 8px; font: 30pt/1.08 Georgia, serif; letter-spacing: -.6px; }
+h2 { margin: 18px 0 7px; padding-bottom: 5px; border-bottom: 1px solid #dce6dd; font: 18pt Georgia, serif; }
+h3 { margin: 12px 0 4px; font-size: 11.5pt; }
+p { margin: 0 0 8px; }
+.cover { min-height: 245mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+.kicker { margin-bottom: 12px; color: #426b55; font-size: 9pt; font-weight: bold; letter-spacing: 2px; }
+.sub { max-width: 145mm; color: #66736a; font-size: 14pt; }
+.cover-card { margin-top: 28px; padding: 18px 20px; border-left: 4px solid #426b55; background: #edf4ee; }
+.note { color: #69766d; font-size: 9pt; }
+.page { page-break-after: auto; }
+.page:last-child { page-break-after: auto; }\n.term { break-inside: avoid; }
+.term { margin: 10px 0; padding: 0 0 9px 12px; border-left: 2px solid #dce6dd; }
+.term h3 { margin-top: 0; }
+code { padding: 1px 4px; border-radius: 3px; background: #f1f4f1; color: #315541; font: 9pt Consolas, monospace; }
+pre { margin: 8px 0 10px; padding: 10px 12px; border-radius: 5px; background: #f3f6f3; white-space: pre-wrap; color: #354239; font: 8.4pt/1.4 Consolas, monospace; }
+ul,ol { margin: 5px 0 10px; padding-left: 21px; }
+li { margin: 3px 0; }
+.qa { margin: 11px 0; }
+.qa strong { color: #315541; }
+.badge { display: inline-block; margin: 5px 5px 5px 0; padding: 5px 9px; border-radius: 20px; background: #edf4ee; color: #315541; font-size: 9pt; }
+.small { font-size: 9.5pt; }
+</style>
+</head><body>
+<section class="cover">
+  <p class="kicker">PROJECT VIVA NOTES</p>
+  <h1>Daymark<br>Task Manager</h1>
+  <p class="sub">A clear, student-friendly guide to the JavaScript ideas used in this project.</p>
+  <div class="cover-card"><strong>What the project demonstrates</strong><br>DOM interaction · event handling · arrays and objects · local storage · filtering · safe rendering · dates · accessibility</div>
+  <p class="note" style="margin-top:22px">Read the concepts, then practise explaining the task flow in your own words. The code itself is in <code>script.js</code>.</p>
+</section>
+<section class="page">
+<h2>1. How the app works</h2>
+<p>Daymark is a browser-based task manager. The page is built with HTML, styled with CSS, and made interactive with JavaScript. Tasks are stored in the browser's <code>localStorage</code>, so a refresh does not normally erase them.</p>
+<h3>The task life cycle</h3>
+<ol><li>The user submits the form. JavaScript prevents the page from reloading and checks the trimmed task name.</li><li>The code creates a task object with an ID, title, optional due date, importance level, completion state, and creation time.</li><li>The task is added to the <code>tasks</code> array, saved as JSON, and the visible list is redrawn.</li><li>Buttons in each row let the user complete or remove a task. Search and filter controls decide which tasks are shown.</li><li>Summary counts and the progress bar are recalculated from the same array.</li></ol>
+<h3>Project files</h3>
+<p><code>index.html</code> gives the page its structure and accessible labels. <code>style.css</code> controls layout, colors, responsive behavior, and focus states. <code>script.js</code> stores the task data, handles events, updates the page, and saves changes.</p>
+<h3>Task data shape</h3>
+<pre>{
+  id: "unique value",
+  title: "Read chapter 2",
+  dueDate: "2026-12-31",
+  priority: "high",
+  completed: false,
+  createdAt: "date and time in ISO format"
+}</pre>
+<p>Each task is a JavaScript object. The app keeps many such objects inside one array. An optional due date is represented by an empty string when no date was chosen. The priority is stored as one of three strings: <code>low</code>, <code>medium</code>, or <code>high</code>.</p>
+<h2>2. JavaScript building blocks</h2>
+<div class="term"><h3>Variables: <code>const</code> and <code>let</code></h3><p><code>const</code> is used for references that are not reassigned, such as DOM elements. <code>let</code> is used for values that change, such as <code>tasks</code>, <code>activeFilter</code>, and <code>toastTimer</code>. A <code>const</code> array can still have items changed; it only prevents assigning a different array to that variable.</p></div>
+<div class="term"><h3>Strings, numbers, booleans, and <code>null</code>-like absence</h3><p>Task titles and dates are strings. <code>completed</code> is a boolean. Counts and progress are numbers. The app uses an empty string for a missing date and checks whether an element was found before using it.</p></div>
+<div class="term"><h3>Objects and arrays</h3><p>An object groups related properties for one task. The <code>tasks</code> array stores all task objects. Arrays make it convenient to add, search, filter, and transform collections.</p></div>
+<div class="term"><h3>Select input and priority values</h3><p>The importance field is an HTML <code>select</code> with three fixed options. Its selected string value is stored in the task object as <code>priority</code>. When old or invalid stored data has no valid priority, loading assigns <code>medium</code> so every task has a usable default. A text badge displays the level, with a gentle color difference as an extra cue.</p></div>
+</section>
+<section class="page">
+<h2>3. Functions and page elements</h2>
+<div class="term"><h3>Functions</h3><p>A function is a named block of reusable work. <code>renderTasks()</code> rebuilds the list and summary. <code>saveTasks()</code> stores the array. <code>createTaskElement(task)</code> creates one row. Helper functions format dates and show the small status message.</p></div>
+<div class="term"><h3>The DOM and <code>querySelector</code></h3><p>The DOM (Document Object Model) is the browser's object representation of the HTML page. <code>document.querySelector("#taskForm")</code> finds the first element matching a CSS selector. The app keeps references to important inputs and display areas so JavaScript can interact with them.</p></div>
+<div class="term"><h3>Event listeners and event objects</h3><p><code>addEventListener</code> runs a callback when something happens. The form listens for <code>submit</code>; the task list listens for <code>click</code>; the search box listens for <code>input</code>. The event object provides information about that interaction.</p><pre>taskForm.addEventListener("submit", (event) =&gt; {
+  event.preventDefault();
+  // validate input and add the task
+});</pre><p><code>preventDefault()</code> stops the browser's normal form submission and page reload, so JavaScript can update the page in place.</p></div>
+<div class="term"><h3>Event delegation and <code>closest</code></h3><p>One click listener is attached to the task list, rather than adding a separate listener to every task button. When a click bubbles up, <code>event.target.closest("button[data-action]")</code> finds the matching action button. This works for rows created later too.</p></div>
+<div class="term"><h3>Data attributes</h3><p><code>data-action</code> identifies whether a button toggles or deletes a task. <code>data-task-id</code> connects the clicked row to its task object. In JavaScript, these values are available through <code>element.dataset</code>.</p></div>
+<h2>4. Array methods in this project</h2>
+<ul><li><code>find()</code> gets one task by ID.</li><li><code>filter()</code> creates a new array containing matching tasks. It is used for search, status filters, remaining counts, and deletion.</li><li><code>map()</code> transforms saved records into checked task objects and turns visible tasks into DOM rows.</li><li><code>forEach()</code> updates the selected state of filter buttons.</li><li><code>unshift()</code> adds a new task at the start of the array, so the newest task appears first.</li></ul>
+<p class="small"><strong>Important:</strong> <code>filter()</code> returns a new array and does not modify the original. The app intentionally assigns that result back when removing completed tasks or deleting one item.</p>
+</section>
+<section class="page">
+<h2>5. Saving information in the browser</h2>
+<div class="term"><h3><code>localStorage</code></h3><p><code>localStorage</code> is a browser feature for storing small string values for a website on the current device. It persists across page refreshes and browser restarts. This project uses one named key, <code>daymark.tasks.v1</code>. It is not cloud sync and is not shared automatically with another browser or device.</p></div>
+<div class="term"><h3>JSON: <code>stringify()</code> and <code>parse()</code></h3><p>Storage only keeps strings. <code>JSON.stringify(tasks)</code> turns the array and objects into a JSON string before saving. <code>JSON.parse(...)</code> turns the stored JSON text back into JavaScript data when the app starts.</p></div>
+<div class="term"><h3>Error handling: <code>try</code> and <code>catch</code></h3><p>Reading stored data or writing it can fail, for example if storage is blocked or the saved text is invalid. A <code>try/catch</code> prevents that failure from crashing the whole app. On a read error, the app starts with an empty list; on a save error, it logs a warning and shows a message.</p></div>
+<h2>6. Rendering and safety</h2>
+<div class="term"><h3>Creating elements with the DOM</h3><p><code>createElement()</code> creates HTML elements, <code>append()</code> places them in the page, and <code>replaceChildren()</code> replaces the task rows. For user-entered task names, the app sets <code>textContent</code> instead of inserting HTML. This shows the text as text and avoids interpreting it as markup.</p></div>
+<div class="term"><h3>Template literals</h3><p>Backticks create template literals. They allow values inside <code>${...}</code>, for example to make a label such as <code>"3 tasks"</code> or add a CSS class based on completion state.</p></div>
+<div class="term"><h3>Conditional logic and ternary operator</h3><p><code>if</code> statements handle cases such as missing buttons or tasks. The ternary operator is a compact choice between two values: <code>count === 1 ? "task" : "tasks"</code>. It is used for singular/plural labels and status messages.</p></div>
+<div class="term"><h3>Booleans and CSS classes</h3><p><code>classList.toggle(name, condition)</code> adds or removes a class based on a true/false value. The completed class changes the row's appearance. <code>hidden</code> is toggled for the empty state and clear-completed button.</p></div>
+</section>
+<section class="page">
+<h2>7. Dates, browser APIs, and accessibility</h2>
+<div class="term"><h3><code>Date</code> and <code>Intl.DateTimeFormat</code></h3><p><code>new Date()</code> represents the current date and time. The page heading and due dates use <code>Intl.DateTimeFormat</code> to display readable dates for the browser's locale. Date-only input strings are split into year, month, and day before making a local date, avoiding a common UTC date shift.</p></div>
+<div class="term"><h3><code>window.crypto.randomUUID()</code></h3><p>This browser API creates a unique identifier for a new task. A fallback based on the current time and a random value is included for browsers without <code>randomUUID()</code>.</p></div>
+<div class="term"><h3><code>setTimeout()</code> and <code>clearTimeout()</code></h3><p><code>showToast()</code> displays a short status message and schedules it to disappear after 2.2 seconds. <code>clearTimeout()</code> cancels the previous timer so a newer message does not get hidden too early.</p></div>
+<div class="term"><h3>Accessibility details</h3><p>Labels give inputs names for assistive technology. Buttons have clear action labels. The filters expose their selected state with <code>aria-pressed</code>; the progress bar exposes its current value; status and task updates use live regions. Keyboard focus is visible in CSS.</p></div>
+<h2>8. Practice viva questions</h2>
+<div class="qa"><strong>Q: What happens when I add a task?</strong><p>A: The submit event is handled in JavaScript. The browser reload is prevented, the text is trimmed and checked, a task object is created, then the array is saved and rendered again.</p></div>
+<div class="qa"><strong>Q: Why use localStorage?</strong><p>A: It keeps this small task list on the same browser across refreshes without needing a server. It stores strings, so I convert the task array to and from JSON.</p></div>
+<div class="qa"><strong>Q: How do the filters work?</strong><p>A: Clicking a filter updates <code>activeFilter</code>. <code>renderTasks()</code> uses <code>filter()</code> to keep tasks that match the selected state and the search text.</p></div>
+<div class="qa"><strong>Q: How does deleting one task work?</strong><p>A: The list's click handler finds the row's task ID. The app uses <code>filter()</code> to make a list that excludes that ID, saves it, and redraws the rows.</p></div>
+<div class="qa"><strong>Q: What is event delegation and why use it here?</strong><p>A: A parent list handles clicks from its child buttons. This is convenient because task rows are recreated after updates; no new listener is needed for every row.</p></div>
+<div class="qa"><strong>Q: How is task text inserted safely?</strong><p>A: The task title is assigned with <code>textContent</code>. That treats user input as plain text, instead of interpreting it as HTML.</p></div>
+<div class="qa"><strong>Q: How is importance saved and shown?</strong><p>A: The user selects Low, Medium, or High from a dropdown. JavaScript saves the selected value as the task's <code>priority</code> property. When rendering a task, it creates a text badge and a matching CSS class. Existing tasks without a valid value get Medium as a default.</p></div>
+<div class="qa"><strong>Q: What does progress mean?</strong><p>A: It is completed task count divided by total task count, multiplied by 100 and rounded. When there are no tasks, progress is set to zero to avoid dividing by zero.</p></div>
+<div class="qa"><strong>Q: What are the limits of this app?</strong><p>A: Data belongs to the current browser on the current device. There is no account, server, or cross-device synchronization. Clearing browser site data can remove saved tasks.</p></div>
+<h2>Quick revision list</h2>
+<div><span class="badge">DOM</span><span class="badge">events</span><span class="badge">arrays</span><span class="badge">objects</span><span class="badge">functions</span><span class="badge">JSON</span><span class="badge">localStorage</span><span class="badge">filter()</span><span class="badge">try/catch</span><span class="badge">accessibility</span></div>
+<p class="note" style="margin-top:15px">Viva tip: explain the feature in three steps: what the user does, what data changes, and how the page updates.</p>
+</section>
+</body></html>
+

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple task manager for planning and tracking daily work.">
+  <title>Daymark | Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Daymark home"><span class="brand-mark" aria-hidden="true">D</span><span>daymark</span></a>
+      <span class="today-label" id="todayLabel"></span>
+    </header>
+
+    <section class="intro" aria-labelledby="pageTitle">
+      <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+      <h1 id="pageTitle">Make room for what matters.</h1>
+      <p class="subtitle">A clear plan makes a calmer day. Start with one thing.</p>
+    </section>
+
+    <section class="summary" aria-label="Task summary">
+      <div class="summary-copy"><span class="summary-title">Today at a glance</span><span id="summaryText" aria-live="polite">No tasks yet. Add one to get started.</span></div>
+      <div class="progress-wrap"><div class="progress-track" role="progressbar" id="progressBar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><span id="progressText">0% complete</span></div>
+    </section>
+
+    <section class="task-panel" aria-labelledby="tasksHeading">
+      <div class="section-heading"><div><p class="eyebrow">THE PLAN</p><h2 id="tasksHeading">Your tasks</h2></div><span class="task-count" id="taskCount">0 tasks</span></div>
+      <form id="taskForm" class="task-form">
+        <label class="sr-only" for="taskInput">Task name</label>
+        <input id="taskInput" name="task" type="text" maxlength="100" placeholder="What needs your attention?" autocomplete="off" required>
+        <label class="sr-only" for="taskDate">Due date (optional)</label>
+        <input id="taskDate" name="dueDate" type="date" aria-label="Due date (optional)">
+        <label class="sr-only" for="taskPriority">Task importance</label>
+        <select id="taskPriority" name="priority" aria-label="Task importance">
+          <option value="low">Low importance</option>
+          <option value="medium" selected>Medium importance</option>
+          <option value="high">High importance</option>
+        </select>
+        <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+      </form>
+
+      <div class="toolbar">
+        <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search tasks</span><input id="searchInput" type="search" placeholder="Find a task" autocomplete="off"></label>
+        <div class="filters" role="group" aria-label="Filter tasks"><button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button><button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button></div>
+      </div>
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      <div id="emptyState" class="empty-state"><span class="empty-icon" aria-hidden="true">✓</span><h3>Your list is clear</h3><p>Add a task above and it will show up here.</p></div>
+      <div class="panel-footer"><span id="remainingText">Nothing pending</span><button id="clearCompleted" class="text-button" type="button" hidden>Clear completed</button></div>
+    </section>
+    <footer class="footer"><span>One step at a time.</span><span>Tasks are saved on this device.</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
