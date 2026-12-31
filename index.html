@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Task Manager</h2>
+
+            <h3>My Projects</h3>
+
+            <div id="projectList"></div>
+
+            <form id="projectForm">
+                <input type="text" id="projectInput" placeholder="Project name">
+                <button type="submit" class="primary-btn">+ Add Project</button>
+                <p id="projectError" class="error"></p>
+            </form>
+        </aside>
+
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+
+            <header class="topbar">
+                <div>
+                    <h1 id="workspaceTitle">Welcome!</h1>
+                    <p id="workspaceSubtitle">Select or create a project to get started.</p>
+                </div>
+
+                <div class="project-actions">
+                    <button id="renameProjectBtn" class="secondary-btn" disabled>
+                        Rename Project
+                    </button>
+
+                    <button id="deleteProjectBtn" class="delete-btn" disabled>
+                        Delete Project
+                    </button>
+                </div>
+            </header>
+
+
+            <!-- Ticket Controls -->
+            <section class="ticket-controls">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search tickets..."
+                    disabled
+                >
+
+                <select id="priorityFilter" disabled>
+                    <option value="All">All Priorities</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <button id="addTicketBtn" class="primary-btn" disabled>
+                    + Add Ticket
+                </button>
+
+            </section>
+
+
+            <!-- Ticket Information -->
+            <section class="ticket-info">
+                <p id="ticketCount">0 tickets</p>
+                <p id="completionSummary">0 of 0 tickets completed</p>
+            </section>
+
+
+            <!-- Tickets -->
+            <section id="ticketList" class="ticket-list"></section>
+
+            <p id="emptyMessage" class="empty-message">
+                Select a project to view tickets.
+            </p>
+
+        </main>
+
+    </div>
+
+
+    <!-- Ticket Modal -->
+    <div id="ticketModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <button type="button" id="closeModalBtn" class="close-btn">
+                &times;
+            </button>
+
+            <h2 id="modalHeading">Create Ticket</h2>
+
+            <form id="ticketForm">
+
+                <label for="ticketTitle">Ticket Title</label>
+                <input
+                    type="text"
+                    id="ticketTitle"
+                    placeholder="Enter ticket title"
+                >
+                <p id="titleError" class="error"></p>
+
+
+                <label for="ticketDescription">Description</label>
+                <textarea
+                    id="ticketDescription"
+                    placeholder="Enter ticket description"
+                ></textarea>
+                <p id="descriptionError" class="error"></p>
+
+
+                <label for="ticketPriority">Priority</label>
+                <select id="ticketPriority">
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+                <p id="priorityError" class="error"></p>
+
+
+                <button type="submit" id="submitTicketBtn" class="primary-btn">
+                    Create Ticket
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
