@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>My Projects</h2>
+
+            <button id="add-project-btn" class="primary-btn">
+                + Add Project
+            </button>
+
+            <div id="project-list"></div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+
+            <header class="workspace-header">
+                <h1 id="project-title">Select a Project</h1>
+
+                <div class="header-buttons">
+                    <button id="rename-project-btn" disabled>
+                        Rename
+                    </button>
+
+                    <button id="delete-project-btn" class="danger-btn" disabled>
+                        Delete Project
+                    </button>
+                </div>
+            </header>
+
+            <section class="ticket-controls">
+
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search tickets..."
+                    disabled
+                >
+
+                <select id="priority-filter" disabled>
+                    <option value="All">All Priorities</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <button id="add-ticket-btn" class="primary-btn" disabled>
+                    + Add Ticket
+                </button>
+
+            </section>
+
+            <div class="ticket-information">
+                <p id="ticket-count">Showing 0 of 0 tickets</p>
+                <p id="completion-summary">Completed: 0 | Pending: 0</p>
+            </div>
+
+            <section id="ticket-list">
+                <p class="empty-message">Select a project to view tickets.</p>
+            </section>
+
+        </main>
+    </div>
+
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="modal-overlay">
+
+        <div class="modal">
+
+            <h2 id="project-modal-heading">Create Project</h2>
+
+            <form id="project-form">
+
+                <label for="project-name">Project Name</label>
+
+                <input
+                    type="text"
+                    id="project-name"
+                    placeholder="Enter project name"
+                    minlength="3"
+                    maxlength="30"
+                    required
+                >
+
+                <p id="project-error" class="error-message"></p>
+
+                <div class="modal-buttons">
+                    <button type="button" id="cancel-project-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" id="save-project-btn" class="primary-btn">
+                        Create Project
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- Ticket Modal -->
+    <div id="ticket-modal" class="modal-overlay">
+
+        <div class="modal">
+
+            <h2 id="ticket-modal-heading">Create Ticket</h2>
+
+            <form id="ticket-form">
+
+                <label for="ticket-title">Ticket Title</label>
+
+                <input
+                    type="text"
+                    id="ticket-title"
+                    placeholder="Enter ticket title"
+                    minlength="3"
+                    maxlength="60"
+                    required
+                >
+
+                <p id="title-error" class="error-message"></p>
+
+
+                <label for="ticket-description">Description</label>
+
+                <textarea
+                    id="ticket-description"
+                    placeholder="Enter ticket description"
+                    minlength="5"
+                    maxlength="300"
+                    required
+                ></textarea>
+
+                <p id="description-error" class="error-message"></p>
+
+
+                <label for="ticket-priority">Priority</label>
+
+                <select id="ticket-priority" required>
+                    <option value="">Select Priority</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <p id="priority-error" class="error-message"></p>
+
+
+                <div class="modal-buttons">
+
+                    <button type="button" id="cancel-ticket-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" id="save-ticket-btn" class="primary-btn">
+                        Create Ticket
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <script src="scrip.js"></script>
+
+</body>
+</html>
