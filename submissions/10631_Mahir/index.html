@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1>Task Manager</h1>
+      <form id="project-form" novalidate>
+        <label for="project-name-input">New project</label>
+        <div class="input-row">
+          <input type="text" id="project-name-input" placeholder="Project name" autocomplete="off">
+          <button type="submit" class="btn btn-primary">Add</button>
+        </div>
+        <p id="project-error" class="error" role="alert"></p>
+      </form>
+      <h2>Projects</h2>
+      <ul id="project-list"></ul>
+    </aside>
+
+    <main class="workspace">
+      <header class="workspace-header">
+        <div>
+          <h2 id="active-project-title">Select a project</h2>
+          <div class="summary">
+            <span id="ticket-count"></span>
+            <span id="completion-summary"></span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="rename-project-btn" class="btn btn-secondary">Rename</button>
+          <button type="button" id="delete-project-btn" class="btn btn-danger">Delete project</button>
+          <button type="button" id="new-ticket-btn" class="btn btn-primary">+ New Ticket</button>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <input type="search" id="search-input" placeholder="Search tickets" aria-label="Search tickets">
+        <select id="priority-filter" aria-label="Filter by priority">
+          <option value="All">All priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+
+      <section id="ticket-list" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div id="ticket-modal" class="modal hidden">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+      <div class="modal-top">
+        <h2 id="modal-heading">Create ticket</h2>
+        <button type="button" id="close-modal-btn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <form id="ticket-form" novalidate>
+        <p id="ticket-project-error" class="error" role="alert"></p>
+
+        <label for="ticket-title-input">Title</label>
+        <input type="text" id="ticket-title-input" autocomplete="off">
+        <p id="ticket-title-error" class="error" role="alert"></p>
+
+        <label for="ticket-desc-input">Description</label>
+        <textarea id="ticket-desc-input" rows="4"></textarea>
+        <p id="ticket-desc-error" class="error" role="alert"></p>
+
+        <label for="ticket-priority-input">Priority</label>
+        <select id="ticket-priority-input">
+          <option value="High">High</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <p id="ticket-priority-error" class="error" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="modal-submit-btn" class="btn btn-primary">Create ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
